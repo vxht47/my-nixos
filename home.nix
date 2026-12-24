@@ -10,9 +10,9 @@ in
 
 {
   home = {
-    username = "vnix";
-    homeDirectory = "/home/vnix";
-    stateVersion = "26.05";
+    username = "vx";
+    homeDirectory = "/home/vx";
+    stateVersion = "26.11";
     packages = with pkgs; [
       kitty
       neovim
@@ -23,6 +23,7 @@ in
       nil
       nixpkgs-fmt
       libsecret
+      gh
     ];
   };
 
@@ -45,15 +46,25 @@ in
 
       };
 
-      extraConfig = {
-        init.defaultBranch = "main";
-      };
+      settings.init.defaultBranch = "main";
     };
    
     bash = {
       enable = true;
     };
+
+    gh = {
+      enable = true;
+      gitCredentialHelper = {
+        enable = true;
+	hosts = [
+	  "https://github.com"
+	  "https://gist.github.com"
+	];
+      };
+    };
   };
+
 
   xdg.configFile = builtins.mapAttrs(name: subpath: {
     source = create_symlink "${dotfiles}/{subpath}";

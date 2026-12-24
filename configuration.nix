@@ -41,21 +41,25 @@
   time.timeZone = "Asia/Ho_Chi_Minh";
 
   i18n.defaultLocale = "en_US.UTF-8";
+  
+  services = {
+    pipewire = {
+      enable = true;
+      pulse.enable = true;
+    };
 
-  services.pipewire = {
-    enable = true;
-    pulse.enable = true;
+    libinput.enable = true;
+    qemuGuest.enable = true;
+    spice-vdagentd.enable = true;
   };
 
-  services.libinput.enable = true;
-
-  users.users.vnix = {
+  users.users.vx = {
     isNormalUser = true;
     extraGroups = [ "wheel" "audio" "video" ]; # Enable ‘sudo’ for the user.
   };
 
   environment.systemPackages = with pkgs; [
-    vim 
+    neovim 
     git
   ];
 
@@ -63,12 +67,6 @@
     nerd-fonts.jetbrains-mono
   ];
 
-  console = {
-    packages = [ pkgs.terminus_font ];
-    font = "ter-132b";
-    earlySetup = true;
-  };
-  
-  system.stateVersion = "26.05"; # Did you read the comment?
+  system.stateVersion = "26.11"; # Did you read the comment?
 }
 
