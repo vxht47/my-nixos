@@ -1,7 +1,7 @@
 { config, pkgs, ... }:
 
 let
-  dotfiles = "${config.home.homeDirectory}/dotfiles/config";
+  dotfiles = "${config.home.homeDirectory}/my-nixos/config";
   create_symlink = path: config.lib.file.mkOutOfStoreSymlink path;
   configs = {
     nvim = "nvim";
@@ -9,6 +9,10 @@ let
 in
 
 {
+  imports = [
+    ./modules/git/git.nix
+  ]; 
+
   home = {
     username = "vx";
     homeDirectory = "/home/vx";
@@ -28,26 +32,6 @@ in
   };
 
   programs = {
-    git = {
-      enable = true;
-      lfs.enable = true;
-      package = pkgs.git.override { withLibsecret = true; };
-
-      settings.user = {
-        name = "vx";
-	email = "tohongvu10a5@gmail.com";
-	credential.helper = "libsecret";
-      };
-
-      settings.alias = {
-        ci = "commit";
-	co = "checkout";
-	s = "status";
-
-      };
-
-      settings.init.defaultBranch = "main";
-    };
    
     bash = {
       enable = true;
@@ -67,7 +51,7 @@ in
 
 
   xdg.configFile = builtins.mapAttrs(name: subpath: {
-    source = create_symlink "${dotfiles}/{subpath}";
+    source = create_symlink "${dotfiles}/${subpath}";
     recursive = true;
   }) configs;
 }
